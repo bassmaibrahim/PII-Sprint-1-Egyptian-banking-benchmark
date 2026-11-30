@@ -1,0 +1,10 @@
+project: egyptian-banking-pii-benchmark
+organisation: Pianat.ai
+sprint: "PII Sprint 1 - Egyptian Banking Benchmark + Small Model"
+offset_convention: {base: 0, end: exclusive, unit: unicode_code_points}
+random_seed: 42
+dialects: [egyptian_arabic, msa, english, franco_arabic]
+paths:
+  dpl01_data: dpl_01_lora_prep/data
+  outputs_untracked: outputs/        # checkpoints/adapters; git-ignored
+decisions_pending: see docs/decisions/ and SPRINT_TRACKER.md

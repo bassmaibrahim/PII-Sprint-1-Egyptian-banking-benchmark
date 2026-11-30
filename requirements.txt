@@ -1,0 +1,9 @@
+# Local tooling for data generation, validation, tests, and report generation (DPL 1).
+# Lower bounds only: exact pins for the Colab/GPU stack are intentionally NOT guessed here -
+# the notebook installs LLaMA-Factory, which resolves compatible transformers/peft/trl/torch,
+# and records the resulting versions in results/experiment_metadata.json (pin them after a successful run).
+pyyaml>=6.0
+jsonschema>=4.0
+pandas>=2.0
+matplotlib>=3.7
+pytest>=7.4

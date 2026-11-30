@@ -1,0 +1,50 @@
+# Experiment B - LoRA fine-tuning (adapter only). Run from the repo root:
+#   llamafactory-cli train dpl_01_lora_prep/configs/lora_finetuning.yaml
+
+### model
+model_name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32              # scaling = alpha / rank = 2
+lora_dropout: 0.05
+lora_target: all            # all linear layers (q,k,v,o,gate,up,down)
+
+### dataset (identical for both experiments)
+dataset: egy_pii_train
+eval_dataset: egy_pii_val
+dataset_dir: dpl_01_lora_prep/data/llamafactory
+template: qwen
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 2
+
+### output
+output_dir: outputs/dpl01/lora
+logging_steps: 5
+save_steps: 1000
+save_total_limit: 1
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### train  (effective batch = 2 x 8 = 16, identical to full_finetuning.yaml)
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4       # ~10x higher than full FT: LoRA adapters start at zero effect and tolerate larger steps
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+weight_decay: 0.01
+fp16: true
+seed: 42
+ddp_timeout: 180000000
+
+### eval
+per_device_eval_batch_size: 2
+eval_strategy: steps
+eval_steps: 20

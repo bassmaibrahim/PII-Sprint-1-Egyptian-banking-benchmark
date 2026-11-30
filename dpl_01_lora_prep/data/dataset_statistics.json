@@ -1,0 +1,128 @@
+{
+  "generator_version": "1.0.0",
+  "config": {
+    "seed": 42,
+    "sizes": {
+      "train": 600,
+      "validation": 100,
+      "test": 120
+    },
+    "dialect_weights": {
+      "egyptian_arabic": 1.0,
+      "msa": 1.0,
+      "english": 1.0,
+      "franco_arabic": 1.0
+    },
+    "config_sha256": "476ee497b40d6a32"
+  },
+  "leakage_check": {
+    "train_vs_validation": {
+      "shared_templates": 0,
+      "shared_exact_texts": 0,
+      "shared_skeletons": 0
+    },
+    "train_vs_test": {
+      "shared_templates": 0,
+      "shared_exact_texts": 0,
+      "shared_skeletons": 0
+    },
+    "validation_vs_test": {
+      "shared_templates": 0,
+      "shared_exact_texts": 0,
+      "shared_skeletons": 0
+    },
+    "ok": true
+  },
+  "splits": {
+    "train": {
+      "n_examples": 600,
+      "by_dialect": {
+        "egyptian_arabic": 150,
+        "english": 150,
+        "franco_arabic": 150,
+        "msa": 150
+      },
+      "by_kind": {
+        "decoy": 145,
+        "no_pii": 4,
+        "pii": 451
+      },
+      "entities_by_label": {
+        "ACCOUNT": 76,
+        "ADDRESS": 67,
+        "AMOUNT": 145,
+        "CARD": 60,
+        "CIF": 58,
+        "EMAIL": 69,
+        "IBAN": 55,
+        "NATIONAL_ID": 69,
+        "PERSON": 155,
+        "PHONE": 129
+      },
+      "n_entities": 883,
+      "n_templates": 48,
+      "frac_without_entities": 0.2483,
+      "max_text_len_chars": 123
+    },
+    "validation": {
+      "n_examples": 100,
+      "by_dialect": {
+        "egyptian_arabic": 25,
+        "english": 25,
+        "franco_arabic": 25,
+        "msa": 25
+      },
+      "by_kind": {
+        "decoy": 27,
+        "no_pii": 4,
+        "pii": 69
+      },
+      "entities_by_label": {
+        "ACCOUNT": 16,
+        "ADDRESS": 19,
+        "AMOUNT": 17,
+        "CARD": 11,
+        "CIF": 7,
+        "EMAIL": 7,
+        "IBAN": 16,
+        "NATIONAL_ID": 12,
+        "PERSON": 35,
+        "PHONE": 16
+      },
+      "n_entities": 156,
+      "n_templates": 16,
+      "frac_without_entities": 0.31,
+      "max_text_len_chars": 102
+    },
+    "test": {
+      "n_examples": 120,
+      "by_dialect": {
+        "egyptian_arabic": 30,
+        "english": 30,
+        "franco_arabic": 30,
+        "msa": 30
+      },
+      "by_kind": {
+        "decoy": 32,
+        "no_pii": 4,
+        "pii": 84
+      },
+      "entities_by_label": {
+        "ACCOUNT": 7,
+        "ADDRESS": 19,
+        "AMOUNT": 34,
+        "CARD": 10,
+        "CIF": 26,
+        "EMAIL": 12,
+        "IBAN": 22,
+        "NATIONAL_ID": 16,
+        "PERSON": 36,
+        "PHONE": 12
+      },
+      "n_entities": 194,
+      "n_templates": 16,
+      "frac_without_entities": 0.3,
+      "max_text_len_chars": 122
+    }
+  }
+}

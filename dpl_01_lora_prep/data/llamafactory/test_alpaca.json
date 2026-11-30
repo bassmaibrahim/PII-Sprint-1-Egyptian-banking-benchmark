@@ -1,0 +1,602 @@
+[
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل فاطمة محمود سعد رقم العميل ٧٩١١٥٨٢٢٤ طلب قرض بمبلغ ١,٤١٣,٢٢٤ جنيه مصري",
+  "output": "{\"entities\": [{\"text\": \"فاطمة محمود سعد\", \"start\": 7, \"end\": 22, \"label\": \"PERSON\"}, {\"text\": \"٧٩١١٥٨٢٢٤\", \"start\": 34, \"end\": 43, \"label\": \"CIF\"}, {\"text\": \"١,٤١٣,٢٢٤ جنيه مصري\", \"start\": 58, \"end\": 77, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 30310050053650 والعنوان 51 شارع جامعة الدول العربية، التجمع الخامس، القاهرة في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"30310050053650\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"51 شارع جامعة الدول العربية، التجمع الخامس، القاهرة\", \"start\": 48, \"end\": 99, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يقيم العميل محمد الجمال في 88 شارع التحرير، مدينة نصر، الإسكندرية",
+  "output": "{\"entities\": [{\"text\": \"محمد الجمال\", \"start\": 12, \"end\": 23, \"label\": \"PERSON\"}, {\"text\": \"88 شارع التحرير، مدينة نصر، الإسكندرية\", \"start\": 27, \"end\": 65, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل مروة طارق السيد رقم العميل 692008670 طلب قرض بمبلغ 22296 جنيه",
+  "output": "{\"entities\": [{\"text\": \"مروة طارق السيد\", \"start\": 7, \"end\": 22, \"label\": \"PERSON\"}, {\"text\": \"692008670\", \"start\": 34, \"end\": 43, \"label\": \"CIF\"}, {\"text\": \"22296 جنيه\", \"start\": 58, \"end\": 68, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred EGP 550.50 to IBAN EG005069871212485541163179847 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"EGP 550.50\", \"start\": 14, \"end\": 24, \"label\": \"AMOUNT\"}, {\"text\": \"EG005069871212485541163179847\", \"start\": 33, \"end\": 62, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يقيم العميل كريم عبد الله في 57 شارع التحرير، الدقي، الإسكندرية",
+  "output": "{\"entities\": [{\"text\": \"كريم عبد الله\", \"start\": 12, \"end\": 25, \"label\": \"PERSON\"}, {\"text\": \"57 شارع التحرير، الدقي، الإسكندرية\", \"start\": 29, \"end\": 63, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000 6341 7769 6602 was charged EGP 417017 on 26/03/2024.",
+  "output": "{\"entities\": [{\"text\": \"0000 6341 7769 6602\", \"start\": 5, \"end\": 24, \"label\": \"CARD\"}, {\"text\": \"EGP 417017\", \"start\": 37, \"end\": 47, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "أنا اسمي إسلام هدى سعد ورقم حسابي 815670942586918",
+  "output": "{\"entities\": [{\"text\": \"إسلام هدى سعد\", \"start\": 9, \"end\": 22, \"label\": \"PERSON\"}, {\"text\": \"815670942586918\", \"start\": 34, \"end\": 49, \"label\": \"ACCOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "sama3t en el fayda 3ala el shahada 24%",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000-4629-3452-9373 was charged 358 Egyptian pounds on 06/04/2025.",
+  "output": "{\"entities\": [{\"text\": \"0000-4629-3452-9373\", \"start\": 5, \"end\": 24, \"label\": \"CARD\"}, {\"text\": \"358 Egyptian pounds\", \"start\": 37, \"end\": 56, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala tarekfathy@example.org aw kallemny 3ala 01200008636 bokhsoos el 3ameel 19656890",
+  "output": "{\"entities\": [{\"text\": \"tarekfathy@example.org\", \"start\": 11, \"end\": 33, \"label\": \"EMAIL\"}, {\"text\": \"01200008636\", \"start\": 51, \"end\": 62, \"label\": \"PHONE\"}, {\"text\": \"19656890\", \"start\": 82, \"end\": 90, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل مصطفى مرسي رقم العميل ١٦٠٥٨٤٤٥٦ طلب قرض بمبلغ ٢٣٩٣٤.٠٠ جنيه",
+  "output": "{\"entities\": [{\"text\": \"مصطفى مرسي\", \"start\": 7, \"end\": 17, \"label\": \"PERSON\"}, {\"text\": \"١٦٠٥٨٤٤٥٦\", \"start\": 29, \"end\": 38, \"label\": \"CIF\"}, {\"text\": \"٢٣٩٣٤.٠٠ جنيه\", \"start\": 53, \"end\": 66, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل محمد السيد رقم العميل 835260021 طلب قرض بمبلغ 619 جنيه",
+  "output": "{\"entities\": [{\"text\": \"محمد السيد\", \"start\": 7, \"end\": 17, \"label\": \"PERSON\"}, {\"text\": \"835260021\", \"start\": 29, \"end\": 38, \"label\": \"CIF\"}, {\"text\": \"619 جنيه\", \"start\": 53, \"end\": 61, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "أنا اسمي منى فتحي ورقم حسابي 84796040907354",
+  "output": "{\"entities\": [{\"text\": \"منى فتحي\", \"start\": 9, \"end\": 17, \"label\": \"PERSON\"}, {\"text\": \"84796040907354\", \"start\": 29, \"end\": 43, \"label\": \"ACCOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل مصطفى الشريف رقم العميل 55738664 طلب قرض بمبلغ 683 جنيه",
+  "output": "{\"entities\": [{\"text\": \"مصطفى الشريف\", \"start\": 7, \"end\": 19, \"label\": \"PERSON\"}, {\"text\": \"55738664\", \"start\": 31, \"end\": 39, \"label\": \"CIF\"}, {\"text\": \"683 جنيه\", \"start\": 54, \"end\": 62, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Voucher 2262305461469537 expires at the end of the month.",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "sama3t en el fayda 3ala el shahada 9%",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "التطبيق المصرفي لا يعمل على هاتفي منذ التحديث الأخير",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "كود الفرع 5818 مش بيفتح معايا في التطبيق",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي 26% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred EGP 2113864 to IBAN EG00 4741 6459 3549 1387 9343 9581 1 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"EGP 2113864\", \"start\": 14, \"end\": 25, \"label\": \"AMOUNT\"}, {\"text\": \"EG00 4741 6459 3549 1387 9343 9581 1\", \"start\": 34, \"end\": 70, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000 2553 0644 7673 was charged EGP 90,694 on 15/10/2022.",
+  "output": "{\"entities\": [{\"text\": \"0000 2553 0644 7673\", \"start\": 5, \"end\": 24, \"label\": \"CARD\"}, {\"text\": \"EGP 90,694\", \"start\": 37, \"end\": 47, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "كود الفرع 846 مش بيفتح معايا في التطبيق",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي 5% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000 9650 4484 9523 was charged 2,480,637 Egyptian pounds on 05/10/2023.",
+  "output": "{\"entities\": [{\"text\": \"0000 9650 4484 9523\", \"start\": 5, \"end\": 24, \"label\": \"CARD\"}, {\"text\": \"2,480,637 Egyptian pounds\", \"start\": 37, \"end\": 62, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "أنا اسمي نهى فاطمة الجمال ورقم حسابي 648261370075",
+  "output": "{\"entities\": [{\"text\": \"نهى فاطمة الجمال\", \"start\": 9, \"end\": 25, \"label\": \"PERSON\"}, {\"text\": \"648261370075\", \"start\": 37, \"end\": 49, \"label\": \"ACCOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "كود الفرع 6094 مش بيفتح معايا في التطبيق",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يقيم العميل منى هدى الشريف في 135 شارع مصطفى النحاس، المعادي، الجيزة",
+  "output": "{\"entities\": [{\"text\": \"منى هدى الشريف\", \"start\": 12, \"end\": 26, \"label\": \"PERSON\"}, {\"text\": \"135 شارع مصطفى النحاس، المعادي، الجيزة\", \"start\": 30, \"end\": 68, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG001443620133568163932406340 w esm sa7eb el 7esab Mahmoud Tarek Abdallah",
+  "output": "{\"entities\": [{\"text\": \"EG001443620133568163932406340\", \"start\": 14, \"end\": 43, \"label\": \"IBAN\"}, {\"text\": \"Mahmoud Tarek Abdallah\", \"start\": 65, \"end\": 87, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي 6% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي ٣٠٥٠٤١١٠٠٥٤٦١٠ والعنوان ١٠٧ شارع جامعة الدول العربية، الزمالك، الإسكندرية في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"٣٠٥٠٤١١٠٠٥٤٦١٠\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"١٠٧ شارع جامعة الدول العربية، الزمالك، الإسكندرية\", \"start\": 48, \"end\": 97, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي ٣ ٠٤٠١٠٨ ٠٠ ٧٩٣٢ ١ والعنوان ٣٤ شارع الجيش، مدينة نصر، الإسكندرية في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"٣ ٠٤٠١٠٨ ٠٠ ٧٩٣٢ ١\", \"start\": 24, \"end\": 42, \"label\": \"NATIONAL_ID\"}, {\"text\": \"٣٤ شارع الجيش، مدينة نصر، الإسكندرية\", \"start\": 52, \"end\": 88, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred LE 397970.50 to IBAN EG003660779121796733748293886 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"LE 397970.50\", \"start\": 14, \"end\": 26, \"label\": \"AMOUNT\"}, {\"text\": \"EG003660779121796733748293886\", \"start\": 35, \"end\": 64, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG006586189158895472435250536 w esm sa7eb el 7esab ahmed morsy",
+  "output": "{\"entities\": [{\"text\": \"EG006586189158895472435250536\", \"start\": 14, \"end\": 43, \"label\": \"IBAN\"}, {\"text\": \"ahmed morsy\", \"start\": 65, \"end\": 76, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Voucher 2665913612272805 expires at the end of the month.",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 29911090063642 والعنوان 75 شارع الهرم، مدينة نصر، الجيزة في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"29911090063642\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"75 شارع الهرم، مدينة نصر، الجيزة\", \"start\": 48, \"end\": 80, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل سارة الجمال رقم العميل 9248068 طلب قرض بمبلغ 3,966 جنيه",
+  "output": "{\"entities\": [{\"text\": \"سارة الجمال\", \"start\": 7, \"end\": 18, \"label\": \"PERSON\"}, {\"text\": \"9248068\", \"start\": 30, \"end\": 37, \"label\": \"CIF\"}, {\"text\": \"3,966 جنيه\", \"start\": 52, \"end\": 62, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala tarek.elsayed@example.net aw kallemny 3ala +20 11 0000 9481 bokhsoos el 3ameel 50428155",
+  "output": "{\"entities\": [{\"text\": \"tarek.elsayed@example.net\", \"start\": 11, \"end\": 36, \"label\": \"EMAIL\"}, {\"text\": \"+20 11 0000 9481\", \"start\": 54, \"end\": 70, \"label\": \"PHONE\"}, {\"text\": \"50428155\", \"start\": 90, \"end\": 98, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "sama3t en el fayda 3ala el shahada 21%",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي ٢ ٦٨١٢٢٥ ٠٠ ٥٦٥٨ ٣ والعنوان ٢٨ شارع الهرم، المعادي، الجيزة في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"٢ ٦٨١٢٢٥ ٠٠ ٥٦٥٨ ٣\", \"start\": 24, \"end\": 42, \"label\": \"NATIONAL_ID\"}, {\"text\": \"٢٨ شارع الهرم، المعادي، الجيزة\", \"start\": 52, \"end\": 82, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 30610130023045 والعنوان 87 شارع الهرم، الدقي، الإسكندرية في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"30610130023045\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"87 شارع الهرم، الدقي، الإسكندرية\", \"start\": 48, \"end\": 80, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala ahmedmorsy72@example.com aw kallemny 3ala +201500003897 bokhsoos el 3ameel 21298083",
+  "output": "{\"entities\": [{\"text\": \"ahmedmorsy72@example.com\", \"start\": 11, \"end\": 35, \"label\": \"EMAIL\"}, {\"text\": \"+201500003897\", \"start\": 53, \"end\": 66, \"label\": \"PHONE\"}, {\"text\": \"21298083\", \"start\": 86, \"end\": 94, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala tarekhassan59@example.com aw kallemny 3ala 01000007967 bokhsoos el 3ameel 9382446",
+  "output": "{\"entities\": [{\"text\": \"tarekhassan59@example.com\", \"start\": 11, \"end\": 36, \"label\": \"EMAIL\"}, {\"text\": \"01000007967\", \"start\": 54, \"end\": 65, \"label\": \"PHONE\"}, {\"text\": \"9382446\", \"start\": 85, \"end\": 92, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي 8% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل يوسف حسن رقم العميل 604326651 طلب قرض بمبلغ 737 جنيه مصري",
+  "output": "{\"entities\": [{\"text\": \"يوسف حسن\", \"start\": 7, \"end\": 15, \"label\": \"PERSON\"}, {\"text\": \"604326651\", \"start\": 27, \"end\": 36, \"label\": \"CIF\"}, {\"text\": \"737 جنيه مصري\", \"start\": 51, \"end\": 64, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred LE 251 to IBAN EG000973957583752365003998770 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"LE 251\", \"start\": 14, \"end\": 20, \"label\": \"AMOUNT\"}, {\"text\": \"EG000973957583752365003998770\", \"start\": 29, \"end\": 58, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "كود الفرع 3402 مش بيفتح معايا في التطبيق",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي 14% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Voucher 2277355847721146 expires at the end of the month.",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred LE 590 to IBAN EG003158215895596654389950502 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"LE 590\", \"start\": 14, \"end\": 20, \"label\": \"AMOUNT\"}, {\"text\": \"EG003158215895596654389950502\", \"start\": 29, \"end\": 58, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "كود الفرع ٢٢٦ مش بيفتح معايا في التطبيق",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "أنا اسمي طارق الجمال ورقم حسابي 343334642479997",
+  "output": "{\"entities\": [{\"text\": \"طارق الجمال\", \"start\": 9, \"end\": 20, \"label\": \"PERSON\"}, {\"text\": \"343334642479997\", \"start\": 32, \"end\": 47, \"label\": \"ACCOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 25811030021612 والعنوان 73 شارع فيصل، الدقي، الإسكندرية في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"25811030021612\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"73 شارع فيصل، الدقي، الإسكندرية\", \"start\": 48, \"end\": 79, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000 6604 0119 2837 was charged EGP 1463453 on 17/10/2025.",
+  "output": "{\"entities\": [{\"text\": \"0000 6604 0119 2837\", \"start\": 5, \"end\": 24, \"label\": \"CARD\"}, {\"text\": \"EGP 1463453\", \"start\": 37, \"end\": 48, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Voucher 9750689116316256 expires at the end of the month.",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Voucher 1817357740166644 expires at the end of the month.",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala dinamorsy45@example.com aw kallemny 3ala 01500009746 bokhsoos el 3ameel 52838637",
+  "output": "{\"entities\": [{\"text\": \"dinamorsy45@example.com\", \"start\": 11, \"end\": 34, \"label\": \"EMAIL\"}, {\"text\": \"01500009746\", \"start\": 52, \"end\": 63, \"label\": \"PHONE\"}, {\"text\": \"52838637\", \"start\": 83, \"end\": 91, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG009207681665680891929836445 w esm sa7eb el 7esab Omar Morsy",
+  "output": "{\"entities\": [{\"text\": \"EG009207681665680891929836445\", \"start\": 14, \"end\": 43, \"label\": \"IBAN\"}, {\"text\": \"Omar Morsy\", \"start\": 65, \"end\": 75, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "كود الفرع ١١٤٦ مش بيفتح معايا في التطبيق",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG00 8644 3241 0909 2304 7345 5461 4 w esm sa7eb el 7esab karim marwa fathy",
+  "output": "{\"entities\": [{\"text\": \"EG00 8644 3241 0909 2304 7345 5461 4\", \"start\": 14, \"end\": 50, \"label\": \"IBAN\"}, {\"text\": \"karim marwa fathy\", \"start\": 72, \"end\": 89, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000901919342989 was charged EGP 52,581 on 05/12/2025.",
+  "output": "{\"entities\": [{\"text\": \"0000901919342989\", \"start\": 5, \"end\": 21, \"label\": \"CARD\"}, {\"text\": \"EGP 52,581\", \"start\": 34, \"end\": 44, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala nohafathy@example.org aw kallemny 3ala +20 11 0000 3266 bokhsoos el 3ameel 368389613",
+  "output": "{\"entities\": [{\"text\": \"nohafathy@example.org\", \"start\": 11, \"end\": 32, \"label\": \"EMAIL\"}, {\"text\": \"+20 11 0000 3266\", \"start\": 50, \"end\": 66, \"label\": \"PHONE\"}, {\"text\": \"368389613\", \"start\": 86, \"end\": 95, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي ٣ ٠٦٠٤١٠ ٠٠ ٩٨٧٢ ٩ والعنوان ٧ شارع فيصل، الزمالك، الجيزة في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"٣ ٠٦٠٤١٠ ٠٠ ٩٨٧٢ ٩\", \"start\": 24, \"end\": 42, \"label\": \"NATIONAL_ID\"}, {\"text\": \"٧ شارع فيصل، الزمالك، الجيزة\", \"start\": 52, \"end\": 80, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "sama3t en el fayda 3ala el shahada 16%",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG00 7980 1550 5607 6709 9241 0077 9 w esm sa7eb el 7esab Noha Morsy",
+  "output": "{\"entities\": [{\"text\": \"EG00 7980 1550 5607 6709 9241 0077 9\", \"start\": 14, \"end\": 50, \"label\": \"IBAN\"}, {\"text\": \"Noha Morsy\", \"start\": 72, \"end\": 82, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG007592499366845158586701378 w esm sa7eb el 7esab Mahmoud Abdallah",
+  "output": "{\"entities\": [{\"text\": \"EG007592499366845158586701378\", \"start\": 14, \"end\": 43, \"label\": \"IBAN\"}, {\"text\": \"Mahmoud Abdallah\", \"start\": 65, \"end\": 81, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "كود الفرع ٣٣٥١ مش بيفتح معايا في التطبيق",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000783983393886 was charged EGP 427 on 08/04/2022.",
+  "output": "{\"entities\": [{\"text\": \"0000783983393886\", \"start\": 5, \"end\": 21, \"label\": \"CARD\"}, {\"text\": \"EGP 427\", \"start\": 34, \"end\": 41, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala yasmine.elsayed58@example.org aw kallemny 3ala 01200006479 bokhsoos el 3ameel 5822515",
+  "output": "{\"entities\": [{\"text\": \"yasmine.elsayed58@example.org\", \"start\": 11, \"end\": 40, \"label\": \"EMAIL\"}, {\"text\": \"01200006479\", \"start\": 58, \"end\": 69, \"label\": \"PHONE\"}, {\"text\": \"5822515\", \"start\": 89, \"end\": 96, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 25908270086093 والعنوان 11 شارع فيصل، المعادي، الإسكندرية في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"25908270086093\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"11 شارع فيصل، المعادي، الإسكندرية\", \"start\": 48, \"end\": 81, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala mostafa_hassan@example.com aw kallemny 3ala 01500007445 bokhsoos el 3ameel 705030464",
+  "output": "{\"entities\": [{\"text\": \"mostafa_hassan@example.com\", \"start\": 11, \"end\": 37, \"label\": \"EMAIL\"}, {\"text\": \"01500007445\", \"start\": 55, \"end\": 66, \"label\": \"PHONE\"}, {\"text\": \"705030464\", \"start\": 86, \"end\": 95, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 2 830107 00 4349 4 والعنوان 110 شارع فيصل، مدينة نصر، القاهرة في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"2 830107 00 4349 4\", \"start\": 24, \"end\": 42, \"label\": \"NATIONAL_ID\"}, {\"text\": \"110 شارع فيصل، مدينة نصر، القاهرة\", \"start\": 52, \"end\": 85, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala tarek.abdallah8@example.com aw kallemny 3ala 01200007246 bokhsoos el 3ameel 440673468",
+  "output": "{\"entities\": [{\"text\": \"tarek.abdallah8@example.com\", \"start\": 11, \"end\": 38, \"label\": \"EMAIL\"}, {\"text\": \"01200007246\", \"start\": 56, \"end\": 67, \"label\": \"PHONE\"}, {\"text\": \"440673468\", \"start\": 87, \"end\": 96, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل كريم مرسي رقم العميل ٧٠٨٥٦٦٣٨ طلب قرض بمبلغ ٩٢٢ ج.م",
+  "output": "{\"entities\": [{\"text\": \"كريم مرسي\", \"start\": 7, \"end\": 16, \"label\": \"PERSON\"}, {\"text\": \"٧٠٨٥٦٦٣٨\", \"start\": 28, \"end\": 36, \"label\": \"CIF\"}, {\"text\": \"٩٢٢ ج.م\", \"start\": 51, \"end\": 58, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "كود الفرع 7842 مش بيفتح معايا في التطبيق",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Voucher 9538968529979220 expires at the end of the month.",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل محمود مصطفى عبد الرحمن رقم العميل 2817450 طلب قرض بمبلغ 25388 ج.م",
+  "output": "{\"entities\": [{\"text\": \"محمود مصطفى عبد الرحمن\", \"start\": 7, \"end\": 29, \"label\": \"PERSON\"}, {\"text\": \"2817450\", \"start\": 41, \"end\": 48, \"label\": \"CIF\"}, {\"text\": \"25388 ج.م\", \"start\": 63, \"end\": 72, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "What time do the branches close on Fridays?",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG004629912100713891511962280 w esm sa7eb el 7esab youssef el-gamal",
+  "output": "{\"entities\": [{\"text\": \"EG004629912100713891511962280\", \"start\": 14, \"end\": 43, \"label\": \"IBAN\"}, {\"text\": \"youssef el-gamal\", \"start\": 65, \"end\": 81, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Voucher 3897919352580885 expires at the end of the month.",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 30309040064564 والعنوان 41 شارع الهرم، المعادي، الجيزة في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"30309040064564\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"41 شارع الهرم، المعادي، الجيزة\", \"start\": 48, \"end\": 78, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي ٣٠١٠١٢٠٠٠١٠١٤٩ والعنوان ١٢٥ شارع فيصل، مدينة نصر، الإسكندرية في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"٣٠١٠١٢٠٠٠١٠١٤٩\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"١٢٥ شارع فيصل، مدينة نصر، الإسكندرية\", \"start\": 48, \"end\": 84, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل طارق عبد الرحمن رقم العميل 3659048 طلب قرض بمبلغ 83836.00 ج.م",
+  "output": "{\"entities\": [{\"text\": \"طارق عبد الرحمن\", \"start\": 7, \"end\": 22, \"label\": \"PERSON\"}, {\"text\": \"3659048\", \"start\": 34, \"end\": 41, \"label\": \"CIF\"}, {\"text\": \"83836.00 ج.م\", \"start\": 56, \"end\": 68, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000 6670 0172 9272 was charged EGP 779.50 on 21/01/2023.",
+  "output": "{\"entities\": [{\"text\": \"0000 6670 0172 9272\", \"start\": 5, \"end\": 24, \"label\": \"CARD\"}, {\"text\": \"EGP 779.50\", \"start\": 37, \"end\": 47, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل نهى طارق فتحي رقم العميل 706518419 طلب قرض بمبلغ 760 جنيه مصري",
+  "output": "{\"entities\": [{\"text\": \"نهى طارق فتحي\", \"start\": 7, \"end\": 20, \"label\": \"PERSON\"}, {\"text\": \"706518419\", \"start\": 32, \"end\": 41, \"label\": \"CIF\"}, {\"text\": \"760 جنيه مصري\", \"start\": 56, \"end\": 69, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي 20% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل محمود مرسي رقم العميل 5989384 طلب قرض بمبلغ 529549.75 جنيه",
+  "output": "{\"entities\": [{\"text\": \"محمود مرسي\", \"start\": 7, \"end\": 17, \"label\": \"PERSON\"}, {\"text\": \"5989384\", \"start\": 29, \"end\": 36, \"label\": \"CIF\"}, {\"text\": \"529549.75 جنيه\", \"start\": 51, \"end\": 65, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي 15% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala mahmoudibrahim80@example.net aw kallemny 3ala 01000009568 bokhsoos el 3ameel 43086341",
+  "output": "{\"entities\": [{\"text\": \"mahmoudibrahim80@example.net\", \"start\": 11, \"end\": 39, \"label\": \"EMAIL\"}, {\"text\": \"01000009568\", \"start\": 57, \"end\": 68, \"label\": \"PHONE\"}, {\"text\": \"43086341\", \"start\": 88, \"end\": 96, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل فاطمة الجمال رقم العميل ٧٠٨٢١١٥٩٠ طلب قرض بمبلغ ٣٨٨,٦٢٤ جنيه",
+  "output": "{\"entities\": [{\"text\": \"فاطمة الجمال\", \"start\": 7, \"end\": 19, \"label\": \"PERSON\"}, {\"text\": \"٧٠٨٢١١٥٩٠\", \"start\": 31, \"end\": 40, \"label\": \"CIF\"}, {\"text\": \"٣٨٨,٦٢٤ جنيه\", \"start\": 55, \"end\": 67, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "أنا اسمي مروة عبد الرحمن ورقم حسابي ٥٠٠٤٤٥٦٤٣٤٢١١",
+  "output": "{\"entities\": [{\"text\": \"مروة عبد الرحمن\", \"start\": 9, \"end\": 24, \"label\": \"PERSON\"}, {\"text\": \"٥٠٠٤٤٥٦٤٣٤٢١١\", \"start\": 36, \"end\": 49, \"label\": \"ACCOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 30003230015241 والعنوان 115 شارع الهرم، شبرا، الإسكندرية في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"30003230015241\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"115 شارع الهرم، شبرا، الإسكندرية\", \"start\": 48, \"end\": 80, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "sama3t en el fayda 3ala el shahada 20%",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي ١٦% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Voucher 9068966412017033 expires at the end of the month.",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي ٢٨١٠٩٠٦٠٠٥٠٧٩٩ والعنوان ١٣٧ شارع جامعة الدول العربية، مدينة نصر، الجيزة في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"٢٨١٠٩٠٦٠٠٥٠٧٩٩\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"١٣٧ شارع جامعة الدول العربية، مدينة نصر، الجيزة\", \"start\": 48, \"end\": 95, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG00 7044 4533 1069 3900 6497 2292 9 w esm sa7eb el 7esab Mahmoud Sara Abdelrahman",
+  "output": "{\"entities\": [{\"text\": \"EG00 7044 4533 1069 3900 6497 2292 9\", \"start\": 14, \"end\": 50, \"label\": \"IBAN\"}, {\"text\": \"Mahmoud Sara Abdelrahman\", \"start\": 72, \"end\": 96, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG001388622691089402905731541 w esm sa7eb el 7esab mahmoud saad",
+  "output": "{\"entities\": [{\"text\": \"EG001388622691089402905731541\", \"start\": 14, \"end\": 43, \"label\": \"IBAN\"}, {\"text\": \"mahmoud saad\", \"start\": 65, \"end\": 77, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "التطبيق مش راضي يفتح معايا النهارده",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred 1193773 EGP to IBAN EG001541735599865592637180942 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"1193773 EGP\", \"start\": 14, \"end\": 25, \"label\": \"AMOUNT\"}, {\"text\": \"EG001541735599865592637180942\", \"start\": 34, \"end\": 63, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala sara_elsayed@example.net aw kallemny 3ala 01000006706 bokhsoos el 3ameel 232937354",
+  "output": "{\"entities\": [{\"text\": \"sara_elsayed@example.net\", \"start\": 11, \"end\": 35, \"label\": \"EMAIL\"}, {\"text\": \"01000006706\", \"start\": 53, \"end\": 64, \"label\": \"PHONE\"}, {\"text\": \"232937354\", \"start\": 84, \"end\": 93, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000704301363658 was charged LE 784.50 on 26/01/2023.",
+  "output": "{\"entities\": [{\"text\": \"0000704301363658\", \"start\": 5, \"end\": 21, \"label\": \"CARD\"}, {\"text\": \"LE 784.50\", \"start\": 34, \"end\": 43, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 28110160080516 والعنوان 130 شارع فيصل، المعادي، الإسكندرية في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"28110160080516\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"130 شارع فيصل، المعادي، الإسكندرية\", \"start\": 48, \"end\": 82, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Voucher 0414237402818388 expires at the end of the month.",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ekteb 3ala ahmed_elsayed@example.net aw kallemny 3ala 01200003771 bokhsoos el 3ameel 197708905",
+  "output": "{\"entities\": [{\"text\": \"ahmed_elsayed@example.net\", \"start\": 11, \"end\": 36, \"label\": \"EMAIL\"}, {\"text\": \"01200003771\", \"start\": 54, \"end\": 65, \"label\": \"PHONE\"}, {\"text\": \"197708905\", \"start\": 85, \"end\": 94, \"label\": \"CIF\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي 25% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred EGP 391 to IBAN EG007486308664063101368442147 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"EGP 391\", \"start\": 14, \"end\": 21, \"label\": \"AMOUNT\"}, {\"text\": \"EG007486308664063101368442147\", \"start\": 30, \"end\": 59, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred 437 Egyptian pounds to IBAN EG003552234447277155402740791 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"437 Egyptian pounds\", \"start\": 14, \"end\": 33, \"label\": \"AMOUNT\"}, {\"text\": \"EG003552234447277155402740791\", \"start\": 42, \"end\": 71, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred 474 EGP to IBAN EG008703971694362051410918361 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"474 EGP\", \"start\": 14, \"end\": 21, \"label\": \"AMOUNT\"}, {\"text\": \"EG008703971694362051410918361\", \"start\": 30, \"end\": 59, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "أنا اسمي فاطمة مرسي ورقم حسابي 823121811107",
+  "output": "{\"entities\": [{\"text\": \"فاطمة مرسي\", \"start\": 9, \"end\": 19, \"label\": \"PERSON\"}, {\"text\": \"823121811107\", \"start\": 31, \"end\": 43, \"label\": \"ACCOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "العميل إسلام مرسي رقم العميل 14912104 طلب قرض بمبلغ 403,748 جنيه مصري",
+  "output": "{\"entities\": [{\"text\": \"إسلام مرسي\", \"start\": 7, \"end\": 17, \"label\": \"PERSON\"}, {\"text\": \"14912104\", \"start\": 29, \"end\": 37, \"label\": \"CIF\"}, {\"text\": \"403,748 جنيه مصري\", \"start\": 52, \"end\": 69, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "يرجى تحديث الرقم القومي 30311210015857 والعنوان 41 شارع الهرم، التجمع الخامس، القاهرة في سجلاتكم",
+  "output": "{\"entities\": [{\"text\": \"30311210015857\", \"start\": 24, \"end\": 38, \"label\": \"NATIONAL_ID\"}, {\"text\": \"41 شارع الهرم، التجمع الخامس، القاهرة\", \"start\": 48, \"end\": 85, \"label\": \"ADDRESS\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG006262270011172454446632665 w esm sa7eb el 7esab Hoda Abdelrahman",
+  "output": "{\"entities\": [{\"text\": \"EG006262270011172454446632665\", \"start\": 14, \"end\": 43, \"label\": \"IBAN\"}, {\"text\": \"Hoda Abdelrahman\", \"start\": 65, \"end\": 81, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG000381941570064410487977105 w esm sa7eb el 7esab Islam El-Gamal",
+  "output": "{\"entities\": [{\"text\": \"EG000381941570064410487977105\", \"start\": 14, \"end\": 43, \"label\": \"IBAN\"}, {\"text\": \"Islam El-Gamal\", \"start\": 65, \"end\": 79, \"label\": \"PERSON\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "ezzay aftah 7esab tawfeer gdeed?",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "بلغت نسبة العائد السنوي ١٩% على الشهادات الادخارية",
+  "output": "{\"entities\": []}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "أنا اسمي دينا السيد ورقم حسابي 5578276249720571",
+  "output": "{\"entities\": [{\"text\": \"دينا السيد\", \"start\": 9, \"end\": 19, \"label\": \"PERSON\"}, {\"text\": \"5578276249720571\", \"start\": 31, \"end\": 47, \"label\": \"ACCOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "Card 0000940636420587 was charged EGP 163,928.50 on 08/09/2022.",
+  "output": "{\"entities\": [{\"text\": \"0000940636420587\", \"start\": 5, \"end\": 21, \"label\": \"CARD\"}, {\"text\": \"EGP 163,928.50\", \"start\": 34, \"end\": 48, \"label\": \"AMOUNT\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "I transferred 74909 EGP to IBAN EG00 3462 3405 6462 5448 2358 1595 0 yesterday but the beneficiary has not received it.",
+  "output": "{\"entities\": [{\"text\": \"74909 EGP\", \"start\": 14, \"end\": 23, \"label\": \"AMOUNT\"}, {\"text\": \"EG00 3462 3405 6462 5448 2358 1595 0\", \"start\": 32, \"end\": 68, \"label\": \"IBAN\"}]}"
+ },
+ {
+  "instruction": "Extract all PII entities from the Egyptian banking message below. Allowed labels: NATIONAL_ID, IBAN, CARD, ACCOUNT, CIF, PHONE, PERSON, ADDRESS, EMAIL, AMOUNT. Return ONLY valid JSON of the form {\"entities\": [{\"text\": ..., \"start\": ..., \"end\": ..., \"label\": ...}]}. `start` is the zero-based character offset of the entity in the input text and `end` is exclusive. List entities ordered by `start`. If there is no PII return {\"entities\": []}. Do not extract unlabeled numbers such as tracking numbers, voucher numbers, dates, branch codes or percentages.",
+  "input": "el IBAN bta3y EG008377926994897913465604394 w esm sa7eb el 7esab mona el-gamal",
+  "output": "{\"entities\": [{\"text\": \"EG008377926994897913465604394\", \"start\": 14, \"end\": 43, \"label\": \"IBAN\"}, {\"text\": \"mona el-gamal\", \"start\": 65, \"end\": 78, \"label\": \"PERSON\"}]}"
+ }
+]

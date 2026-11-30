@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pii_example.schema.json",
+  "title": "Synthetic Egyptian banking PII example (DPL 1)",
+  "description": "One JSONL line. Offsets: zero-based, end exclusive, counted in Unicode code points of `text` (Python str indexing).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "text", "entities", "dialect", "split", "template_id", "kind"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^(train|validation|test)-[0-9]{5}$"},
+    "text": {"type": "string", "minLength": 1},
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "end", "label", "text"],
+        "properties": {
+          "start": {"type": "integer", "minimum": 0},
+          "end": {"type": "integer", "minimum": 1},
+          "label": {"enum": ["NATIONAL_ID", "IBAN", "CARD", "ACCOUNT", "CIF", "PHONE", "PERSON", "ADDRESS", "EMAIL", "AMOUNT"]},
+          "text": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "dialect": {"enum": ["egyptian_arabic", "msa", "english", "franco_arabic"]},
+    "split": {"enum": ["train", "validation", "test"]},
+    "template_id": {"type": "string"},
+    "kind": {"enum": ["pii", "decoy", "no_pii"]}
+  }
+}

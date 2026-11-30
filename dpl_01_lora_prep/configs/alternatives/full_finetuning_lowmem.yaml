@@ -1,0 +1,36 @@
+# ALTERNATIVE (only if full_finetuning.yaml fails with FAILED_RESOURCE_LIMIT).
+# This is a DIFFERENT experiment: 8-bit AdamW (bitsandbytes) and batch 1. Report it as such.
+# Everything else (model, data, effective batch 16, epochs, lr) is unchanged.
+model_name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+trust_remote_code: true
+stage: sft
+do_train: true
+finetuning_type: full
+dataset: egy_pii_train
+eval_dataset: egy_pii_val
+dataset_dir: dpl_01_lora_prep/data/llamafactory
+template: qwen
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 2
+output_dir: outputs/dpl01/full_lowmem
+logging_steps: 5
+save_steps: 1000
+save_total_limit: 1
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 1.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+weight_decay: 0.01
+fp16: true
+optim: adamw_bnb_8bit       # requires: pip install bitsandbytes
+seed: 42
+ddp_timeout: 180000000
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 20

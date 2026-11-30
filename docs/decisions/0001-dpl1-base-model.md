@@ -1,0 +1,3 @@
+# ADR 0001 - DPL 1 base model
+
+**Status:** Proposed. **Context:** needs a small instruction-tuned multilingual model for which full fine-tuning may fit on a 16 GB T4 and that LLaMA-Factory supports. **Decision:** `Qwen/Qwen2.5-0.5B-Instruct` (~0.49B parameters per its model card; template `qwen`). **Alternatives:** Qwen2.5-1.5B-Instruct (full FT will not fit a T4; fine for LoRA); SmolLM2-360M-Instruct (smaller but English-centric). **Consequences:** results on 0.5B may not transfer to the 1-3B model in DPL 6 - treat DPL 1 as a method comparison, not a model selection. **Verify before accepting:** Arabic support claims on the model card, LLaMA-Factory support at the pinned commit.

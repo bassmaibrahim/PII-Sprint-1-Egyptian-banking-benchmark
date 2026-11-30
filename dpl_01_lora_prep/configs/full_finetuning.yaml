@@ -1,0 +1,48 @@
+# Experiment A - FULL fine-tuning (all parameters). Run from the repo root:
+#   llamafactory-cli train dpl_01_lora_prep/configs/full_finetuning.yaml
+# T4 profile (16 GB, fp16 only, no bf16). Keys follow LLaMA-Factory's bundled examples;
+# verify against the installed version (unknown keys make LLaMA-Factory fail fast - by design).
+
+### model
+model_name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full
+
+### dataset (identical for both experiments)
+dataset: egy_pii_train
+eval_dataset: egy_pii_val
+dataset_dir: dpl_01_lora_prep/data/llamafactory
+template: qwen
+cutoff_len: 1024            # notebook verifies no example is truncated (truncation would cut the JSON)
+overwrite_cache: true
+preprocessing_num_workers: 2
+
+### output (checkpoints are git-ignored)
+output_dir: outputs/dpl01/full
+logging_steps: 5
+save_steps: 1000            # > total steps -> no intermediate checkpoints (the final model is still saved)
+save_total_limit: 1
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### train  (effective batch = 2 x 8 = 16, identical in lora_finetuning.yaml)
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-5       # full FT needs a LOW lr; this is the main intentional difference vs LoRA
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+weight_decay: 0.01
+fp16: true
+seed: 42
+ddp_timeout: 180000000
+
+### eval
+per_device_eval_batch_size: 2
+eval_strategy: steps
+eval_steps: 20

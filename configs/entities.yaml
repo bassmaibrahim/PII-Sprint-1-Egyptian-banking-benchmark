@@ -1,0 +1,15 @@
+# Entity label registry. Labels come from the sprint brief; DEFINITIONS are owned by DPL 2 and
+# are intentionally "pending" until the taxonomy is written and confirmed.
+labels:
+  NATIONAL_ID: {definition: PENDING_DPL2, notes: "Egyptian national number (14 digits); checksum rules TBD in DPL 2"}
+  IBAN:        {definition: PENDING_DPL2, notes: "Egyptian IBAN (EG + 27 characters, 29 total) - verify against official registry in DPL 2"}
+  CARD:        {definition: PENDING_DPL2, notes: "Payment card number; Luhn applicable"}
+  ACCOUNT:     {definition: PENDING_DPL2, notes: "Bank account number; formats vary by bank - needs confirmation"}
+  CIF:         {definition: PENDING_DPL2, notes: "Customer information file number; formats vary by bank - needs confirmation"}
+  PHONE:       {definition: PENDING_DPL2, notes: "Egyptian mobile (+20); landlines in/out of scope TBD"}
+  PERSON:      {definition: PENDING_DPL2, notes: "Personal names; titles/honorifics inclusion TBD"}
+  ADDRESS:     {definition: PENDING_DPL2, notes: "Postal/street address; granularity TBD"}
+  EMAIL:       {definition: PENDING_DPL2, notes: ""}
+  AMOUNT:      {definition: PENDING_DPL2, notes: "Monetary amount incl. currency; whether AMOUNT is PII at all is a project decision"}
+unlabeled_decoys_in_dpl01:   # DPL 1 toy decision, NOT a taxonomy ruling
+  - tracking/shipment numbers, voucher numbers, dates, branch codes, percentages

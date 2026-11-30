@@ -1,0 +1,26 @@
+{
+  "egy_pii_train": {
+    "file_name": "train_alpaca.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "egy_pii_val": {
+    "file_name": "validation_alpaca.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "egy_pii_test": {
+    "file_name": "test_alpaca.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  }
+}
