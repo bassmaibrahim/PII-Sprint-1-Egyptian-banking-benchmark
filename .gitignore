@@ -1,0 +1,50 @@
+# --- secrets & environment ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+
+# --- models, checkpoints, caches (never commit) ---
+outputs/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+wandb/
+runs/
+saved_models/
+hf_cache/
+
+# --- data policy: only synthetic, reproducible, small data may be committed ---
+data/raw/
+data/private/
+**/private_data/
+**/raw/
+*.sqlite
+*.parquet
+*.csv.gz
+# Real/third-party datasets (Bayanat, SITR, customer data) must stay outside git:
+dpl_05_training_data/**/bayanat*/
+dpl_05_training_data/**/sitr*/
+dpl_03_eval_dataset/annotation/raw_exports/
+
+# --- generated experiment scratch ---
+dpl_01_lora_prep/results/*/_peek*
+dpl_01_lora_prep/results/*/train.log
+.DS_Store

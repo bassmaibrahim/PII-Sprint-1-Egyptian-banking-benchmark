@@ -72,7 +72,7 @@ Evaluation is identical for all three systems: same inference script, greedy dec
 - [ ] Report generated from real outputs and analysis questions answered by the engineer
 
 ## Testing and validation
-`python -m unittest discover -s tests -t .` -> 30 tests (spans, Luhn, generator determinism, split disjointness, label coverage, dialect weights, safety markers, converter round-trip, metrics). Not covered: anything needing a GPU or network (training, inference, LLaMA-Factory installation, notebook cells' runtime behaviour).
+`python -m unittest discover -s tests -t .` -> 42 tests (whole repo) (spans, Luhn, generator determinism, split disjointness, label coverage, dialect weights, safety markers, converter round-trip, metrics). Not covered: anything needing a GPU or network (training, inference, LLaMA-Factory installation, notebook cells' runtime behaviour).
 
 ## Dependencies on other DPLs
 Provides: span/metrics utilities, offset convention, generator seed for DPL 5, LoRA know-how for DPL 6. Needs nothing. Its entity-policy choices (decoys) are **toy decisions** to be superseded by DPL 2.

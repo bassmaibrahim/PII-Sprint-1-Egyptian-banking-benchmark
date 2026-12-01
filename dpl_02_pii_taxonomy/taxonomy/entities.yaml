@@ -1,0 +1,88 @@
+# Machine-readable taxonomy. VERSION 0.1-DRAFT - NOT FROZEN, NOT REVIEWED BY A SENIOR.
+# `evidence`: verified = checked against public sources while drafting; proposal = my suggested policy awaiting a decision
+# (see open_questions.md); unverified = plausible but not confirmed.
+version: "0.1-DRAFT"
+status: DRAFT_PENDING_REVIEW
+span_convention: {base: 0, end: exclusive, unit: unicode_code_points}
+general_rules:
+  flat_annotation: true            # no overlapping/nested spans (proposal)
+  include_internal_separators: true  # spaces/hyphens inside a number belong to the span
+  exclude_surrounding_punctuation: true
+  label_by: "format + context (checksum failure does not by itself remove a label)  # proposal OQ-03"
+entities:
+  NATIONAL_ID:
+    definition: "Egyptian national number (الرقم القومي) of a person: 14 digits."
+    evidence: verified
+    structure: "century(1: 2=1900s, 3=2000s) + YYMMDD + governorate(2) + serial(4; 13th digit odd=male, even=female) + last digit"
+    validation: {rule: national_id_errors, checks: [14_digits, century_2_or_3, valid_birth_date], governorate_range: "01-88 (unverified)", checksum: "NOT checked - sources conflict (OQ-02)"}
+    cues_ar: ["الرقم القومي", "رقم قومي", "بطاقة الرقم القومي"]
+    cues_en: ["national ID", "national number"]
+    cues_franco: ["ra2am qawmy", "el qawmy"]
+    span: "all 14 digits incl. internal spaces; excludes cue words and trailing punctuation"
+    not_this: ["tracking/shipment/order numbers", "13- or 15-digit numbers", "passport or other IDs (out of scope)"]
+  IBAN:
+    definition: "International Bank Account Number issued for an Egyptian account."
+    evidence: verified
+    structure: "EG + 2 check digits + 4 bank code + 4 branch code + 17 account number = 29 characters"
+    validation: {rule: iban_mod97_valid, note: "ISO 13616 mod-97; used for validation aid, not as label condition (OQ-03)"}
+    span: "whole IBAN incl. internal spaces, any letter case; no nested ACCOUNT label inside"
+    not_this: ["bare 17-digit account part without EG prefix (ACCOUNT)", "SWIFT/BIC codes", "other tokens starting with EG"]
+  CARD:
+    definition: "Payment card number (PAN) fully or almost fully written out."
+    evidence: unverified
+    structure: "13-19 digits, usually 16, optional spaces/hyphens"
+    validation: {rule: card_valid, checks: [length_13_19, luhn]}
+    span: "all digits incl. separators"
+    not_this: ["voucher/order/tracking numbers of 16 digits", "last-4 references like 'ending in 1111' (PROPOSED, OQ-06)", "CVV/PIN/expiry (credentials: out of scope, OQ-10)"]
+  ACCOUNT:
+    definition: "Bank account number (rakam el hesab)."
+    evidence: unverified
+    structure: "digit string; length differs between banks - NO universal rule found"
+    validation: {rule: none, note: "identify by cue words; digit count alone is not enough"}
+    cues_ar: ["رقم الحساب", "حسابي رقم", "الحساب رقم"]
+    cues_en: ["account number", "account no", "account"]
+    cues_franco: ["ra2am el 7esab"]
+    span: "digits only"
+    not_this: ["phone numbers", "reference/order numbers", "IBAN (use IBAN)", "CIF"]
+  CIF:
+    definition: "Customer Information File number: the bank's internal customer identifier."
+    evidence: unverified
+    structure: "digit string, bank-specific length (examples here use 7-8 digits: an assumption)"
+    validation: {rule: none, note: "cue-based only"}
+    cues_ar: ["رقم العميل", "CIF"]
+    cues_en: ["CIF", "customer number", "customer ID"]
+    cues_franco: ["ra2am el 3ameel", "CIF"]
+    span: "digits only (cue 'CIF' excluded)"
+    not_this: ["ACCOUNT numbers", "request/order numbers", "branch codes"]
+  PHONE:
+    definition: "Telephone number of a person; Egyptian mobile numbers are the core case."
+    evidence: verified
+    structure: "mobile: operator prefix 10/11/12/15 + 8 digits; written 01x xxxxxxxx, +20 1x xxxxxxxx or 0020..."
+    validation: {rule: egypt_mobile_valid}
+    span: "from '+' or first digit to last digit incl. internal spaces/hyphens; excludes surrounding parentheses/punctuation"
+    landlines: "PROPOSED: label as PHONE (OQ-04)"
+    not_this: ["11-digit numbers with non-mobile prefix used as order numbers", "business short codes/hotlines (PROPOSED, OQ-04)"]
+  PERSON:
+    definition: "Name of a natural person (full name, partial name or first name)."
+    evidence: proposal
+    span: "name tokens only; honorifics/titles (السيد, Mr., د.) excluded (PROPOSED, OQ-07)"
+    dialect_notes: "Arabic script and Latin/Franco spellings (Ahmed / A7med / احمد); lower-case Franco names count"
+    not_this: ["bank, company and brand names", "role words (العميل, customer)", "name parts inside EMAIL or ADDRESS spans"]
+  ADDRESS:
+    definition: "Street-level postal address of a person: building/street plus area and/or city."
+    evidence: proposal
+    span: "from building number or first address token to last address token; internal commas included"
+    not_this: ["city or area used alone, e.g. branch names (PROPOSED, OQ-08)", "generic place descriptions"]
+  EMAIL:
+    definition: "Email address."
+    evidence: verified
+    validation: {rule: email_valid}
+    span: "local-part@domain; excludes surrounding punctuation/brackets"
+    not_this: ["social handles", "bare domains/URLs", "mentions of email without an address"]
+  AMOUNT:
+    definition: "Monetary amount with an explicit currency."
+    evidence: proposal
+    span: "number + currency word/symbol together (5000 جنيه, EGP 1,250.50); thousands separators and decimals included"
+    pii_status: "UNDECIDED whether AMOUNT counts as PII (OQ-01); kept as an entity because the brief lists it"
+    not_this: ["percentages", "dates", "quantities", "bare numbers without currency (PROPOSED, OQ-09)"]
+out_of_scope_v0_1: [passwords, PIN, OTP, CVV, card expiry, passport numbers, dates of birth as standalone, religion, health data, URLs]

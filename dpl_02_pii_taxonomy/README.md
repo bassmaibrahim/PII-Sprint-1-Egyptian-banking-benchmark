@@ -1,6 +1,6 @@
 # DPL 2 - Egyptian Banking PII Taxonomy
 
-> **Status: NOT STARTED.** This README documents the plan; nothing described under "Implementation steps" exists yet.
+> **Status: DRAFT v0.1 (drafted, awaiting senior review).** A first draft of every deliverable exists (see `DELIVERABLES.md`); nothing is frozen or reviewed.
 
 ## Objective
 Define the PII entity set for Egyptian banking text with precise definitions, examples, edge cases, validation rules and annotation guidelines. This is the contract every later DPL depends on.
@@ -36,4 +36,4 @@ A script (to be added) that checks every example in `examples/` against the enti
 Taxonomy v1.0, annotation guidelines v1.0, examples, validation-rule spec.
 
 ## Current implementation status
-**NOT STARTED** - structure and documentation only. No implementation exists for this DPL yet.
+**DRAFT v0.1.** Written: `taxonomy/entities.md|yaml`, `taxonomy/open_questions.md` (12 decisions pending), 89 validated examples, `annotation_guidelines/guidelines.md`, validators in `shared/data_utils/validators.py`, checker scripts. **Not done:** senior review, resolution of open questions, freeze/tag v1.0. See `DELIVERABLES.md`.
