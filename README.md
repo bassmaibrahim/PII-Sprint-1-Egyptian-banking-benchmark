@@ -3,15 +3,15 @@
 Goal: build a reproducible benchmark and a small, fast model that detects **Egyptian banking PII** in
 Egyptian Arabic, MSA, English and Franco-Arabic text, and recommend the best architecture (possibly hybrid).
 
-> **Status (read this first):** DPL 1 is *implemented but not yet executed on a GPU* (code, data and tests run locally; the Colab
-> experiment has not been run, so there are **no results yet**). DPL 2-7 are documented placeholders. See [`SPRINT_TRACKER.md`](SPRINT_TRACKER.md).
+> **Status (read this first):** DPL 2 has a full *draft* (12 decisions pending). DPL 1 is *implemented but not yet executed on a GPU* (code, data and tests run locally; the Colab
+> experiment has not been run, so there are **no results yet**). DPL 3-7 are documented placeholders. Hand-off notes: [`docs/senior_handoff_dpl1_dpl2.md`](docs/senior_handoff_dpl1_dpl2.md). See [`SPRINT_TRACKER.md`](SPRINT_TRACKER.md).
 
 ## The sprint at a glance
 
 | DPL | Work package | Depends on | Status |
 |---|---|---|---|
 | [1](dpl_01_lora_prep/README.md) | LoRA + LLaMA-Factory prep: Full FT vs LoRA toy experiment | - | Implemented, **experiment not yet run** |
-| [2](dpl_02_pii_taxonomy/README.md) | Egyptian banking PII taxonomy | - | Not started |
+| [2](dpl_02_pii_taxonomy/README.md) | Egyptian banking PII taxonomy | - | **Draft v0.1, awaiting review** |
 | [3](dpl_03_eval_dataset/README.md) | ~1,500-sentence evaluation set, double annotated | 2 | Not started |
 | [4](dpl_04_baselines/README.md) | Baselines: Regex+checksums, Presidio+Bayanat, GLiNER, LLM zero-shot | 2, 3 | Not started |
 | [5](dpl_05_training_data/README.md) | Synthetic generator + cleaned Bayanat/SITR splits | 2, 3 (leakage), 1 | Not started |

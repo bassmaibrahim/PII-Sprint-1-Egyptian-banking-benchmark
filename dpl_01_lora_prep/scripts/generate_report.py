@@ -94,6 +94,14 @@ def observations(data: dict[str, dict]) -> list[str]:
     return obs or [f"{NA}: no results available yet."]
 
 
+def figures_section(results_dir: Path) -> list[str]:
+    """Embed saved figures (if the notebook produced them)."""
+    figs = sorted((results_dir / "figures").glob("*.png")) if (results_dir / "figures").exists() else []
+    if not figs:
+        return ["## Figures", "", f"{NA}: no figures saved yet.", ""]
+    return ["## Figures", "", *[f"![{f.stem}](../results/figures/{f.name})" for f in figs], ""]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--results-dir", type=Path, default=REPO_ROOT / "dpl_01_lora_prep" / "results")
@@ -106,6 +114,7 @@ def main() -> int:
           "## Experiment metadata", "", "```json", json.dumps(meta, indent=2) if meta else NA, "```", "",
           "## Comparison", "", table(data), "",
           "## Observations computed from the numbers above", "", *[f"- {o}" for o in observations(data)], "",
+          *figures_section(args.results_dir),
           "## Analysis to be written by the engineer after a real run", "",
           "Answer these using the tables, `per_entity.csv`, `per_dialect.csv` and the loss curves. Do not fill them before running.", "",
           "1. Why is LoRA parameter-efficient, in numbers from this run?",
